@@ -2370,8 +2370,11 @@ body.sem-trilho .page.gpage{padding-top:104px}
   max-height:calc(100svh - var(--sobre-gap)*2)!important;
 }
 .drawer .items,.drawer #items{
-  max-height:min(52svh,420px);overflow:auto;
+  /* o painel inteiro rola; a lista nao pode encolher ate sumir quando o
+     resumo (sugestoes, cashback, substituicao) ocupa a altura toda */
+  flex:0 0 auto!important;min-height:auto!important;max-height:none!important;overflow:visible!important;
 }
+.drawer .sum{flex:0 0 auto}
 /* o vidro escureceu levemente o fundo dos paineis e o texto secundario caiu
    para 3,99:1, abaixo do minimo de 4,5 para corpo pequeno. Escurece so
    dentro das sobreposicoes, onde a perda aconteceu. */
